@@ -55,7 +55,12 @@
   pointer-events: none;
 }
 
-.chrome__fs {
+.chrome__right {
+  display: flex;
+  gap: 8px;
+}
+
+.chrome__button {
   pointer-events: auto;
   width: 44px;
   height: 44px;
@@ -69,12 +74,17 @@
   cursor: pointer;
 }
 
-.chrome__fs:focus-visible {
+.chrome__button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.chrome__button:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }
 
-.chrome__fs svg {
+.chrome__button svg {
   width: 18px;
   height: 18px;
 }

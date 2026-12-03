@@ -19,10 +19,14 @@ function init() {
 
   const stageApi = createStage(app);
   const { stage, shell } = stageApi;
+  let deck;
 
   // UI overlays live on the stage so they scale with the 1920×1080 frame.
   const webgl = createSharedWebGL(stage);
-  const chrome = createChrome(stage);
+  const chrome = createChrome(stage, {
+    onPrevious: () => deck.prev(),
+    onNext: () => deck.next(),
+  });
   const meter = createVerdictMeter(stage);
   const chapters = createChapterBeats(stage);
   const notes = createNotesPanel(stage);
@@ -35,7 +39,6 @@ function init() {
   const outro = createOutroSlide({ webgl });
   const slides = [hero, ...middle, outro];
 
-  let deck;
   const overview = createOverview(stage, {
     onJump: (index) => deck?.goTo(index, { instant: true }),
   });

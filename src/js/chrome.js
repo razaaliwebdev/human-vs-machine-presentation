@@ -1,10 +1,10 @@
-import { createIcons, Maximize, Minimize } from "lucide";
+import { createIcons, ChevronLeft, ChevronRight, Maximize, Minimize } from "lucide";
 import { PRESENTATION } from "../data/slides.content.js";
 
 /**
- * Single counter, progress bar, idle-hiding fullscreen.
+ * Slide navigation, counter, progress bar, and fullscreen control.
  */
-export function createChrome(root) {
+export function createChrome(root, { onPrevious, onNext }) {
   const el = document.createElement("div");
   el.className = "chrome";
   el.innerHTML = `
@@ -17,7 +17,13 @@ export function createChrome(root) {
         <span class="chrome__counter" data-counter aria-live="polite">01 / 20</span>
       </div>
       <div class="chrome__right">
-        <button type="button" class="chrome__fs" data-fullscreen aria-label="Toggle fullscreen">
+        <button type="button" class="chrome__button" data-previous aria-label="Previous slide or step">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <button type="button" class="chrome__button" data-next aria-label="Next slide or step">
+          <i data-lucide="chevron-right"></i>
+        </button>
+        <button type="button" class="chrome__button chrome__fs" data-fullscreen aria-label="Toggle fullscreen">
           <i data-lucide="maximize"></i>
         </button>
       </div>
@@ -31,6 +37,8 @@ export function createChrome(root) {
 
   const progress = el.querySelector("[data-progress]");
   const counter = el.querySelector("[data-counter]");
+  const previousBtn = el.querySelector("[data-previous]");
+  const nextBtn = el.querySelector("[data-next]");
   const fsBtn = el.querySelector("[data-fullscreen]");
   const bar = el.querySelector("[data-chrome-bar]");
   const hint = el.querySelector("[data-hero-hint]");
@@ -38,7 +46,7 @@ export function createChrome(root) {
 
   const paintIcons = () => {
     createIcons({
-      icons: { Maximize, Minimize },
+      icons: { ChevronLeft, ChevronRight, Maximize, Minimize },
       attrs: { "stroke-width": 1.6, "aria-hidden": "true" },
       root: el,
     });
@@ -85,6 +93,8 @@ export function createChrome(root) {
   };
 
   fsBtn.addEventListener("click", toggleFullscreen);
+  previousBtn.addEventListener("click", onPrevious);
+  nextBtn.addEventListener("click", onNext);
   document.addEventListener("fullscreenchange", onFsChange);
 
   // First-load notes toast
@@ -99,6 +109,8 @@ export function createChrome(root) {
       const display = String(index + 1).padStart(2, "0");
       const tot = String(total).padStart(2, "0");
       counter.textContent = `${display} / ${tot}`;
+      previousBtn.disabled = index === 0;
+      nextBtn.disabled = index >= total - 1;
       const p = total <= 1 ? 1 : index / (total - 1);
       progress.style.width = `${Math.max(p, 0.04) * 100}%`;
       hint.hidden = index !== 0;
@@ -111,6 +123,8 @@ export function createChrome(root) {
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("keydown", bump);
       fsBtn.removeEventListener("click", toggleFullscreen);
+      previousBtn.removeEventListener("click", onPrevious);
+      nextBtn.removeEventListener("click", onNext);
       document.removeEventListener("fullscreenchange", onFsChange);
       el.remove();
     },

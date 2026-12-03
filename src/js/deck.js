@@ -264,6 +264,8 @@ export function createDeck({
     }
 
     const key = event.key;
+    if (key === " " && event.target instanceof Element &&
+        event.target.closest(".chrome__button")) return;
 
     if (/^[0-9]$/.test(key)) {
       jumpBuffer += key;
