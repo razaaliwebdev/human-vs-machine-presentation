@@ -1,0 +1,58 @@
+.slide-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: var(--safe) var(--safe) 0;
+  pointer-events: none;
+}
+
+.slide-topbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  justify-self: start;
+}
+
+.slide-topbar__mark {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  position: relative;
+}
+
+.slide-topbar__mark::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+}
+
+.slide-topbar__brand-text {
+  font-size: 20px;
+  letter-spacing: 0.18em;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.slide-topbar__center {
+  justify-self: center;
+  font-size: 20px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.slide-topbar__right {
+  justify-self: end;
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Presenter — AI Presentation</title>
+    <link rel="stylesheet" href="/src/styles/presenter.css" />
+  </head>
+  <body>
+    <main class="presenter">
+      <header class="presenter__top">
+        <h1>Presenter view</h1>
+        <p class="presenter__timer" data-timer>00:00</p>
+      </header>
+
+      <section class="presenter__grid">
+        <article class="presenter__card">
+          <p class="presenter__label">Now</p>
+          <h2 data-now-title>—</h2>
+          <p data-now-meta class="presenter__meta"></p>
+          <div data-now-notes class="presenter__notes"></div>
+        </article>
+        <article class="presenter__card">
+          <p class="presenter__label">Next</p>
+          <h2 data-next-title>—</h2>
+          <p data-next-meta class="presenter__meta"></p>
+        </article>
+      </section>
+
+      <p class="presenter__status" data-status>Waiting for deck… Open the main presentation and press P.</p>
+    </main>
+    <script type="module" src="/src/js/presenter-view.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+/* Stage scales uniformly — avoid viewport-based reflow of slide layout.
+   Keep only reduced-motion and overlay comfort tweaks. */
+
+@media (prefers-reduced-motion: reduce) {
+  .chrome__progress-bar,
+  .verdict-meter__marker {
+    transition: none !important;
+    animation: none !important;
+  }
+}

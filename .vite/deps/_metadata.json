@@ -1,0 +1,27 @@
+{
+  "hash": "5e10e1f5",
+  "configHash": "b7b2833d",
+  "lockfileHash": "0c646c65",
+  "browserHash": "e3b76f7c",
+  "optimized": {
+    "gsap": {
+      "src": "../../node_modules/gsap/index.js",
+      "file": "gsap.js",
+      "fileHash": "7c3dfd8b",
+      "needsInterop": false
+    },
+    "lucide": {
+      "src": "../../node_modules/lucide/dist/esm/lucide.mjs",
+      "file": "lucide.js",
+      "fileHash": "1b5e1af5",
+      "needsInterop": false
+    },
+    "three": {
+      "src": "../../node_modules/three/build/three.module.js",
+      "file": "three.js",
+      "fileHash": "610bc5e3",
+      "needsInterop": false
+    }
+  },
+  "chunks": {}
+}
