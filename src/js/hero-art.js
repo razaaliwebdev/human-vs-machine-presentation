@@ -15,6 +15,6 @@ const preferred = assetEntries.find(([path]) =>
 export const HERO_ART_SRC =
   (preferred && preferred[1]) ||
   (assetEntries[0] && assetEntries[0][1]) ||
-  "/images/hero-light.png";
+  `${import.meta.env.BASE_URL}images/hero-light.png`;
 
 export const HERO_ART_FROM_ASSETS = assetEntries.length > 0;

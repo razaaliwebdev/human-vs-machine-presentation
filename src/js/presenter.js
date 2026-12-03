@@ -81,7 +81,7 @@ export function createPresenterBridge() {
         return presenterWin;
       }
       presenterWin = window.open(
-        "/presenter.html",
+        new URL("./presenter.html", document.baseURI).href,
         "ai-presenter",
         "width=960,height=720,menubar=no,toolbar=no"
       );
