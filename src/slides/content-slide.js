@@ -7,11 +7,9 @@ import {
   iconArtA,
   iconArtB,
   iconBerry,
-  iconCurve,
   iconFacets,
   iconForecast,
   iconGenGrid,
-  iconLadder,
   iconPakistan,
   iconTokens,
   iconVenn,
@@ -109,8 +107,6 @@ function renderLayout(content) {
     }
 
     case 4: {
-      // Display top→bottom: Super, General, Narrow (matches ladder visual)
-      const levelsTopDown = [...content.levels].reverse();
       return {
         layout: "layout-ladder",
         scene: null,
@@ -121,7 +117,7 @@ function renderLayout(content) {
             <p class="c-lede">${escapeHtml(content.onSlide)}</p>
             <div class="layout-ladder__row">
               <div class="c-levels c-levels--stack">
-                ${levelsTopDown
+                ${content.levels
                   .map((level) => {
                     const isHere = level.name === "Narrow AI";
                     return `
@@ -134,11 +130,15 @@ function renderLayout(content) {
                   })
                   .join("")}
               </div>
-              <aside class="viz-panel">${iconLadder()}</aside>
+              <aside class="viz-panel c-capability">
+                <h3>What exists today?</h3>
+                <ol>${content.capability.map(({ label, status }) =>
+                  `<li><strong>${escapeHtml(label)}</strong><span>${escapeHtml(status)}</span></li>`
+                ).join("")}</ol>
+              </aside>
             </div>
             <div class="layout-ladder__meta">
               <p class="c-note">${escapeHtml(content.note)}</p>
-              <p class="c-tree"><span>Family tree</span>${escapeHtml(content.familyTree)}</p>
               ${metaRow(content)}
             </div>
           </div>`,
@@ -188,12 +188,14 @@ function renderLayout(content) {
         html: `
           ${header(content)}
           <div class="c-main layout-spine__main" data-anim-main>
+            <p class="c-lede">${escapeHtml(content.onSlide)}</p>
             <div class="c-timeline c-timeline--spine">
               ${content.milestones
                 .map(
                   (m) => `
                 <article class="c-timeline__item">
                   <span class="c-timeline__year">${escapeHtml(m.year)}</span>
+                  <h3>${escapeHtml(m.title)}</h3>
                   <p>${escapeHtml(m.text)}</p>
                 </article>`
                 )
@@ -253,16 +255,13 @@ function renderLayout(content) {
           ${header(content)}
           <div class="c-main" data-anim-main>
             <p class="c-lede">${escapeHtml(content.onSlide)}</p>
-            <div class="layout-engines__row">
-              <div class="c-cards c-cards--2">
+            <div class="c-cards c-cards--3">
                 ${content.engines
                   .map((item) => {
                     const [title, ...rest] = item.split(":");
                     return `<article class="c-card"><h3>${escapeHtml(title)}</h3><p>${escapeHtml(rest.join(":").trim())}</p></article>`;
                   })
                   .join("")}
-              </div>
-              <aside class="viz-panel">${iconCurve()}</aside>
             </div>
             ${metaRow(content)}
           </div>`,
@@ -317,7 +316,7 @@ function renderLayout(content) {
           ${header(content)}
           <div class="c-main" data-anim-main>
             <p class="c-lede">${escapeHtml(content.onSlide)}</p>
-            <div class="c-cards c-cards--2 c-cards--dense">
+            <div class="c-cards c-cards--3">
               ${content.failures
                 .map(
                   (f) =>
@@ -403,7 +402,7 @@ function renderLayout(content) {
                 <span>B</span><em>Artwork B · illustrative</em>
               </button>
             </div>
-            <p class="c-ab__reveal" data-step-panel="2" hidden>Prepare your pair beforehand — reveal live; both are illustrative stand-ins.</p>
+            <p class="c-ab__reveal" data-step-panel="2" hidden>A single visual clue rarely tells you how an image was made.</p>
             <div data-step-panel="2" hidden>
               ${list(content.bullets)}
               ${metaRow(content)}
@@ -550,8 +549,6 @@ export function createContentSlide(slideId, { webgl } = {}) {
   if (slideId === 15) {
     el.querySelectorAll("[data-ab]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const reveal = el.querySelector("[data-ab-reveal]");
-        if (reveal) reveal.hidden = false;
         el.querySelectorAll("[data-ab]").forEach((b) => b.classList.remove("is-selected"));
         btn.classList.add("is-selected");
       });
@@ -577,6 +574,7 @@ export function createContentSlide(slideId, { webgl } = {}) {
     webgl?.setScene(recipe.scene || null);
 
     const anim = [...el.querySelectorAll("[data-anim]")];
+    const facets = el.querySelectorAll("[data-facet]");
     const main = el.querySelector("[data-anim-main]");
     const blocks = main?.children ? [...main.children] : [];
 
@@ -584,6 +582,7 @@ export function createContentSlide(slideId, { webgl } = {}) {
 
     if (prefersReducedMotion()) {
       gsap.set([...anim, ...blocks], { autoAlpha: 1, y: 0, clearProps: "opacity" });
+      if (facets.length) gsap.set(facets, { clearProps: "opacity,visibility,transform" });
       return gsap.timeline();
     }
 
@@ -599,6 +598,10 @@ export function createContentSlide(slideId, { webgl } = {}) {
           stagger: 0.04,
         });
       }
+    }
+    if (facets.length) {
+      gsap.set(facets, { autoAlpha: 0, scale: 0.84, transformOrigin: "50% 50%" });
+      tl.to(facets, { autoAlpha: 1, scale: 1, duration: 0.28, stagger: 0.08 }, 0.24);
     }
     return tl;
   };

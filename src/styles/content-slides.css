@@ -336,6 +336,48 @@
   line-height: 1.35;
 }
 
+.c-timeline__item h3 {
+  margin: 0 0 8px;
+  font-size: 25px;
+}
+
+.viz-panel.c-capability {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  padding: 32px;
+}
+
+.c-capability h3 {
+  margin: 0 0 20px;
+  font-size: 28px;
+}
+
+.c-capability ol {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.c-capability li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 23px;
+}
+
+.c-capability li:first-child {
+  background: #202124;
+  color: #fff;
+}
+
 .c-stat-banner {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -667,7 +709,6 @@
 .layout-immersive__row,
 .layout-ladder__row,
 .layout-studio__row,
-.layout-engines__row,
 .layout-token__row,
 .layout-map__row,
 .layout-venn__row {

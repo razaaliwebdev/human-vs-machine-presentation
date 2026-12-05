@@ -25,10 +25,15 @@ export function iconFacets(labels) {
     .slice(0, 6)
     .map((label, i) => {
       const [x, y] = positions[i];
+      const text = label === "Common sense"
+        ? '<tspan x="0" y="-2">Common</tspan><tspan x="0" y="11">sense</tspan>'
+        : escape(label);
       return `
         <g transform="translate(${x},${y})">
-          <circle r="28" fill="#f5f5f7" stroke="#d2d2d7"/>
-          <text text-anchor="middle" dy="0.35em" font-size="11" fill="#1d1d1f" font-family="Inter,sans-serif">${escape(label)}</text>
+          <g data-facet>
+            <circle r="28" fill="#f5f5f7" stroke="#d2d2d7"/>
+            <text text-anchor="middle" y="4" font-size="11" fill="#1d1d1f" font-family="Inter,sans-serif">${text}</text>
+          </g>
         </g>`;
     })
     .join("");
@@ -37,26 +42,6 @@ export function iconFacets(labels) {
     <circle cx="120" cy="124" r="42" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
     <text x="120" y="128" text-anchor="middle" font-size="12" fill="#86868b" font-family="Inter,sans-serif">Mind</text>
     ${nodes}
-  </svg>`;
-}
-
-export function iconLadder() {
-  return `
-  <svg class="viz-svg" viewBox="0 0 200 260" role="img" aria-label="AI capability ladder">
-    <line x1="40" y1="240" x2="40" y2="20" stroke="#d2d2d7" stroke-width="2"/>
-    <g>
-      <rect x="40" y="180" width="120" height="44" fill="#f5f5f7" stroke="#1d1d1f"/>
-      <text x="100" y="206" text-anchor="middle" font-size="13" fill="#1d1d1f" font-family="Inter,sans-serif">Narrow</text>
-      <text x="168" y="206" font-size="11" fill="#1d1d1f" font-family="Inter,sans-serif">← here</text>
-    </g>
-    <g opacity="0.55">
-      <rect x="40" y="110" width="120" height="44" fill="#fff" stroke="#d2d2d7"/>
-      <text x="100" y="136" text-anchor="middle" font-size="13" fill="#6e6e73" font-family="Inter,sans-serif">General</text>
-    </g>
-    <g opacity="0.35">
-      <rect x="40" y="40" width="120" height="44" fill="#fff" stroke="#d2d2d7"/>
-      <text x="100" y="66" text-anchor="middle" font-size="13" fill="#86868b" font-family="Inter,sans-serif">Super</text>
-    </g>
   </svg>`;
 }
 
@@ -126,17 +111,6 @@ export function iconGenGrid() {
         </g>`;
       })
       .join("")}
-  </svg>`;
-}
-
-export function iconCurve() {
-  return `
-  <svg class="viz-svg" viewBox="0 0 320 180" role="img" aria-label="Illustrative rising capability curve">
-    <text x="8" y="18" font-size="12" fill="#86868b" font-family="Inter,sans-serif">Illustrative · not measured data</text>
-    <line x1="24" y1="150" x2="300" y2="150" stroke="#d2d2d7"/>
-    <line x1="24" y1="150" x2="24" y2="28" stroke="#d2d2d7"/>
-    <path d="M24 140 C 80 138, 120 130, 160 100 S 240 40, 300 32" fill="none" stroke="#1d1d1f" stroke-width="2.5"/>
-    <circle cx="300" cy="32" r="5" fill="#1d1d1f"/>
   </svg>`;
 }
 

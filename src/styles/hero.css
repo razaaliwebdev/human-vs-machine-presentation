@@ -62,23 +62,6 @@
   color: var(--text-primary);
 }
 
-.hero__mark {
-  width: 18px;
-  height: 18px;
-  border: 1.5px solid var(--accent);
-  border-radius: 50%;
-  position: relative;
-  flex-shrink: 0;
-}
-
-.hero__mark::after {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  border: 1px solid var(--border-strong);
-  border-radius: 50%;
-}
-
 .hero__content {
   position: absolute;
   inset: 0;

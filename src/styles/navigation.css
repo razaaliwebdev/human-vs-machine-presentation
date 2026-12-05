@@ -19,20 +19,12 @@
   justify-self: start;
 }
 
-.slide-topbar__mark {
-  width: 18px;
-  height: 18px;
-  border: 1.5px solid var(--accent);
-  border-radius: 50%;
-  position: relative;
-}
-
-.slide-topbar__mark::after {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  border: 1px solid var(--border-strong);
-  border-radius: 50%;
+.slide-topbar__mark,
+.hero__mark {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  background: url("/favicon.svg") center / contain no-repeat;
 }
 
 .slide-topbar__brand-text {
